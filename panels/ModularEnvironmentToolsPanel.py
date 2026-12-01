@@ -22,7 +22,13 @@ class ModularEnironmentToolsPanel(bpy.types.Panel):
         col.operator("object.count_unique_object_data", text = "Count unique modules")
         col.operator("object.extract_modules", text="Extract modules")
         col.operator("object.select_local_meshes", text="Select local meshes")
-        col.operator("object.select_duplicates", text="Select duplicates")
+
+        layout.label(text = "Duplicate geometry tools")
+
+        col_geo = layout.column(align=True)
+
+        col_geo.operator("object.select_same_geometry", text="Select duplicates")
+        col_geo.operator("object.share_same_geometry_data", text="Link duplicates object data")
 
         layout.label(text =  "Collision tools")
         
